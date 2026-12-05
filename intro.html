@@ -9,265 +9,431 @@
 <style>
 
 *{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
+margin:0;
+padding:0;
+box-sizing:border-box;
 }
 
 html,body{
-    width:100%;
-    height:100%;
-    overflow:hidden;
-    font-family:Georgia, serif;
-}
-
-body{
-    display:flex;
-    justify-content:center;
-    align-items:center;
-
-    background:
-    radial-gradient(circle at center,
-    #3b2a08 0%,
-    #1a1305 40%,
-    #000000 100%);
+width:100%;
+height:100%;
+overflow:hidden;
+font-family:Georgia,serif;
+background:#000;
 }
 
 #stage{
-    width:100%;
-    height:100%;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    position:relative;
+position:relative;
+width:100%;
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+
+background:
+radial-gradient(circle at center,
+#382906 0%,
+#1a1304 35%,
+#000000 100%);
 }
+
+/* FOCOS */
+
+.spotlight{
+position:absolute;
+top:-25%;
+width:550px;
+height:150%;
+opacity:.15;
+filter:blur(10px);
+}
+
+.left{
+left:-50px;
+
+background:
+linear-gradient(
+65deg,
+transparent,
+#ffd700,
+transparent);
+
+animation:leftBeam 8s infinite alternate;
+}
+
+.right{
+right:-50px;
+
+background:
+linear-gradient(
+-65deg,
+transparent,
+#ffd700,
+transparent);
+
+animation:rightBeam 8s infinite alternate;
+}
+
+@keyframes leftBeam{
+0%{transform:rotate(-35deg);}
+100%{transform:rotate(25deg);}
+}
+
+@keyframes rightBeam{
+0%{transform:rotate(35deg);}
+100%{transform:rotate(-25deg);}
+}
+
+/* PARTICULAS */
 
 .star{
-    position:absolute;
-    width:2px;
-    height:2px;
-    background:#d4af37;
-    border-radius:50%;
-    opacity:.7;
+position:absolute;
+width:4px;
+height:4px;
+
+border-radius:50%;
+
+background:#ffd700;
+
+box-shadow:
+0 0 10px #ffd700,
+0 0 20px #ffd700,
+0 0 35px #ffd700;
+
+animation:twinkle 4s infinite;
 }
 
+@keyframes twinkle{
+
+0%,100%{
+opacity:.2;
+transform:scale(1);
+}
+
+50%{
+opacity:1;
+transform:scale(2.5);
+}
+}
+
+/* CONTENIDO */
+
 .container{
-    text-align:center;
-    z-index:10;
+position:relative;
+text-align:center;
+z-index:5;
+}
+
+/* ECUALIZADOR */
+
+.equalizer{
+position:absolute;
+
+left:50%;
+top:52%;
+
+transform:
+translate(-50%,-50%);
+
+display:flex;
+gap:12px;
+
+z-index:-1;
+
+opacity:.75;
+}
+
+.equalizer span{
+
+width:18px;
+
+border-radius:20px;
+
+background:
+linear-gradient(
+to top,
+#7b5900,
+#ffd700,
+#fff5c0);
+
+box-shadow:
+0 0 15px #ffd700,
+0 0 35px #ffd700;
+
+animation:eq 1.2s infinite;
+}
+
+.equalizer span:nth-child(2){
+animation-delay:.1s;
+}
+
+.equalizer span:nth-child(3){
+animation-delay:.2s;
+}
+
+.equalizer span:nth-child(4){
+animation-delay:.3s;
+}
+
+.equalizer span:nth-child(5){
+animation-delay:.4s;
+}
+
+.equalizer span:nth-child(6){
+animation-delay:.5s;
+}
+
+.equalizer span:nth-child(7){
+animation-delay:.6s;
+}
+
+@keyframes eq{
+
+0%,100%{
+height:70px;
+}
+
+50%{
+height:220px;
+}
 }
 
 /* MICROFONO */
 
 .mic{
-    position:relative;
-    width:120px;
-    height:180px;
-    margin:0 auto 20px auto;
+position:relative;
+width:130px;
+height:190px;
+margin:0 auto 25px auto;
 
-    animation:float 3s ease-in-out infinite;
+animation:floatmic 3s ease-in-out infinite;
 }
 
 .mic-head{
-    width:90px;
-    height:90px;
-    margin:auto;
-    border-radius:50%;
 
-    background:
-    radial-gradient(circle at 30% 30%,
-    #fff5c4,
-    #ffd700 45%,
-    #8b6914 100%);
+width:95px;
+height:95px;
 
-    box-shadow:
-    0 0 20px #ffd700,
-    0 0 50px #b8860b;
+margin:auto;
+
+border-radius:50%;
+
+background:
+radial-gradient(
+circle at 30% 30%,
+#fff7cb,
+#ffd700 45%,
+#a17600 100%);
+
+box-shadow:
+0 0 20px #ffd700,
+0 0 50px #b8860b;
 }
 
 .mic-ring{
-    width:100px;
-    height:12px;
-    margin:auto;
-    margin-top:-4px;
 
-    background:#111111;
+width:105px;
+height:12px;
 
-    border:2px solid #ffd700;
-    border-radius:20px;
+margin:auto;
+margin-top:-4px;
+
+background:#111;
+
+border:2px solid #ffd700;
+
+border-radius:25px;
 }
 
 .mic-handle{
-    width:28px;
-    height:70px;
-    margin:auto;
 
-    border-radius:18px;
+width:30px;
+height:80px;
 
-    border:2px solid #d4af37;
+margin:auto;
 
-    background:
-    linear-gradient(
-    90deg,
-    #050505,
-    #333333,
-    #050505);
+border-radius:20px;
+
+border:2px solid #c59b00;
+
+background:
+linear-gradient(
+90deg,
+#050505,
+#373737,
+#050505);
 }
 
-/* TITULO */
+@keyframes floatmic{
+
+0%,100%{
+transform:translateY(0px);
+}
+
+50%{
+transform:translateY(-12px);
+}
+}
+
+/* LOGO */
 
 .logo{
+position:relative;
 
-    font-size:95px;
-    font-weight:900;
-    letter-spacing:10px;
-    line-height:1;
+font-size:105px;
+font-weight:900;
 
-    background:
-    linear-gradient(
-    to bottom,
-    #fff9c4 0%,
-    #ffe082 20%,
-    #ffd700 50%,
-    #c79500 80%,
-    #fff6b8 100%);
+letter-spacing:12px;
 
-    -webkit-background-clip:text;
-    -webkit-text-fill-color:transparent;
+background:
+linear-gradient(
+to bottom,
+#fff8da,
+#ffe082,
+#ffd700,
+#c79600,
+#fff0a1);
 
-    text-shadow:
-    0 2px 0 #8a6a00,
-    0 0 20px rgba(255,215,0,.9),
-    0 0 50px rgba(255,215,0,.6);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
 
-    animation:goldGlow 3s infinite;
+text-shadow:
+0 0 15px rgba(255,215,0,.8),
+0 0 35px rgba(255,215,0,.7),
+0 0 70px rgba(255,215,0,.5);
+
+animation:goldPulse 4s infinite;
 }
 
-/* LINEA DECORATIVA */
+@keyframes goldPulse{
+
+0%,100%{
+filter:brightness(1);
+}
+
+50%{
+filter:brightness(1.3);
+}
+}
 
 .divider{
 
-    width:260px;
-    height:2px;
+width:320px;
+height:2px;
 
-    margin:18px auto;
+margin:15px auto;
 
-    background:
-    linear-gradient(
-    to right,
-    transparent,
-    #ffd700,
-    transparent);
+background:
+linear-gradient(
+to right,
+transparent,
+#ffd700,
+transparent);
 }
-
-/* KARAOKE */
 
 .karaoke{
 
-    font-size:42px;
-    font-weight:bold;
-    letter-spacing:18px;
+font-size:44px;
 
-    color:#f7d76c;
+font-weight:bold;
 
-    text-shadow:
-    0 0 15px #ffd700,
-    0 0 35px #b8860b;
+letter-spacing:18px;
+
+color:#ffe07a;
+
+text-shadow:
+0 0 10px #ffd700,
+0 0 25px #ffd700,
+0 0 40px #b8860b;
 }
 
-/* MENSAJE */
+/* TEXTO */
 
 .loading{
 
-    margin-top:40px;
+margin-top:40px;
 
-    color:white;
+font-size:26px;
 
-    font-size:24px;
+color:white;
 
-    letter-spacing:3px;
+letter-spacing:2px;
 
-    text-shadow:
-    0 0 10px #ffd700;
+text-shadow:
+0 0 10px #ffd700;
 }
 
 .footer{
 
-    position:absolute;
-    bottom:25px;
+position:absolute;
 
-    width:100%;
+bottom:25px;
 
-    text-align:center;
+width:100%;
 
-    color:#ffd700;
+text-align:center;
 
-    font-size:24px;
+font-size:24px;
 
-    letter-spacing:4px;
+color:#ffd700;
 
-    text-shadow:
-    0 0 10px #ffd700;
-}
+letter-spacing:3px;
 
-/* ANIMACIONES */
-
-@keyframes float{
-
-    0%,100%{
-        transform:translateY(0px);
-    }
-
-    50%{
-        transform:translateY(-12px);
-    }
-}
-
-@keyframes goldGlow{
-
-    0%,100%{
-        filter:brightness(1);
-    }
-
-    50%{
-        filter:brightness(1.25);
-    }
+text-shadow:
+0 0 10px #ffd700,
+0 0 20px #b8860b;
 }
 
 </style>
-
 </head>
 
 <body>
 
 <div id="stage">
 
-    <div class="container">
+<div class="spotlight left"></div>
+<div class="spotlight right"></div>
 
-        <div class="mic">
-            <div class="mic-head"></div>
-            <div class="mic-ring"></div>
-            <div class="mic-handle"></div>
-        </div>
+<div class="container">
 
-        <div class="logo">
-            THAIRIS
-        </div>
+<div class="equalizer">
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+</div>
 
-        <div class="divider"></div>
+<div class="mic">
 
-        <div class="karaoke">
-            KARAOKE
-        </div>
+<div class="mic-head"></div>
+<div class="mic-ring"></div>
+<div class="mic-handle"></div>
 
-        <div class="loading">
-            Cargando espectáculo...
-        </div>
+</div>
 
-    </div>
+<div class="logo">
+✦ THAIRIS ✦
+</div>
 
-    <div class="footer">
-        ✦ Bienvenidos ✦
-    </div>
+<div class="divider"></div>
+
+<div class="karaoke">
+★ KARAOKE ★
+</div>
+
+<div class="loading">
+✨ Preparando escenario para una noche inolvidable... ✨
+</div>
+
+</div>
+
+<div class="footer">
+✦ Bienvenidos al espectáculo ✦
+</div>
 
 </div>
 
@@ -275,22 +441,19 @@ body{
 
 const stage = document.getElementById('stage');
 
-for(let i = 0; i < 150; i++)
+for(let i=0;i<200;i++)
 {
-    let star = document.createElement('div');
+let star=document.createElement('div');
 
-    star.className = 'star';
+star.className='star';
 
-    star.style.left =
-        Math.random()*100 + '%';
+star.style.left=Math.random()*100+'%';
+star.style.top=Math.random()*100+'%';
 
-    star.style.top =
-        Math.random()*100 + '%';
+star.style.animationDelay=
+Math.random()*4+'s';
 
-    star.style.opacity =
-        Math.random();
-
-    stage.appendChild(star);
+stage.appendChild(star);
 }
 
 </script>
